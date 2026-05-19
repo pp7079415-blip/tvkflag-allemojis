@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EmojiFlag Hub — Copy Any Emoji or Flag Instantly</title>
+<meta name="description" content="The ultimate emoji and flag library. Search, copy, and share any emoji or flag in one click. Includes TVK flag, all country flags, and skull emojis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">Emoji<span>Flag</span><span class="logo-hub">Hub</span> <span class="logo-badge">v4</span></div>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Search emojis, flags, skulls…" oninput="doSearch(this.value)" autocomplete="off">
+    </div>
+    <div class="header-actions">
+      <button class="hbtn" onclick="setTab('fav')">⭐ Favs <span id="favCount" style="background:rgba(248,198,20,0.2);padding:1px 6px;border-radius:50px;margin-left:2px">0</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Every Emoji. Every Flag.<br>One Click to Copy.</h1>
+  <p>Search and instantly copy any emoji, country flag, skull, or TVK symbols in one click.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-n">1000+</div><div class="stat-l">Emojis</div></div>
+    <div class="stat"><div class="stat-n">195+</div><div class="stat-l">Flags</div></div>
+    <div class="stat"><div class="stat-n">40+</div><div class="stat-l">Skull styles</div></div>
+  </div>
+</div>
+
+<div class="tabs-bar">
+  <div class="tabs-inner" id="tabsInner">
+    <button class="tab on" onclick="setTab('all')"><span class="tab-icon">🌐</span>All</button>
+    <button class="tab tvk-tab" onclick="setTab('tvk')"><span class="tab-icon">🐘</span>TVK Flag</button>
+    <button class="tab" onclick="setTab('faces')"><span class="tab-icon">😀</span>Faces</button>
+    <button class="tab" onclick="setTab('skulls')"><span class="tab-icon">💀</span>Skulls</button>
+    <button class="tab" onclick="setTab('animals')"><span class="tab-icon">🐶</span>Animals</button>
+    <button class="tab" onclick="setTab('food')"><span class="tab-icon">🍕</span>Food</button>
+    <button class="tab" onclick="setTab('travel')"><span class="tab-icon">✈️</span>Travel</button>
+    <button class="tab" onclick="setTab('objects')"><span class="tab-icon">💻</span>Objects</button>
+    <button class="tab" onclick="setTab('symbols')"><span class="tab-icon">❤️</span>Symbols</button>
+    <button class="tab" onclick="setTab('flags')"><span class="tab-icon">🏳️</span>All Flags</button>
+    <button class="tab" onclick="setTab('gif')"><span class="tab-icon">🎬</span>GIFs</button>
+    <button class="tab" onclick="setTab('fav')"><span class="tab-icon">⭐</span>Favorites</button>
+  </div>
+</div>
+
+<div class="main">
+  <div class="layout">
+    <div class="sidebar"><div class="sidebar-sticky" id="sidebarEl"></div></div>
+    <div class="content" id="contentEl"></div>
+  </div>
+</div>
+
+<div class="copy-bar">
+  <div class="copy-bar-inner">
+    <span class="copy-lbl">Copy as:</span>
+    <button class="cmode on" onclick="setMode('emoji',this)">Emoji</button>
+    <button class="cmode" onclick="setMode('unicode',this)">Unicode</button>
+    <button class="cmode" onclick="setMode('name',this)">Name</button>
+    <div class="recents">
+      <span class="rec-lbl">Recent:</span>
+      <div class="rec-items" id="recentsEl"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toastEl"></div>
+
+<footer>
+  <p>EmojiFlag Hub v4 · TVK Flag · All Flags · GIFs · Mobile Friendly</p>
+  <div class="footer-links">
+    <a href="#" onclick="setTab('tvk');return false">TVK Flag</a>
+    <a href="#" onclick="setTab('skulls');return false">Skulls</a>
+    <a href="#" onclick="setTab('flags');return false">Flags</a>
+  </div>
+</footer>
+<script src="script.js"></script>
+
+</body>
+</html>
